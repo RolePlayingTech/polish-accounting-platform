@@ -98,3 +98,12 @@ Nie zastępuj wybranego stacku bez nowego ADR. Wybierz najmniejszy działający 
 - [ ] Zmiany nie uruchamiają automatycznie połączeń produkcyjnych.
 
 Najpierw: docs/12-roadmapa.md, docs/13-kryteria-akceptacji.md i ADR-002. Nie implementuj dodatkowego mikroserwisu, Redis/Kubernetes ani agentowego zapisu w księgach bez potrzeby i zatwierdzonej decyzji.
+
+## Osąd techniczny i malejące korzyści
+
+- Zacznij od realnego wymagania, błędu lub udokumentowanego ryzyka. Wybieraj najprostsze niezawodne rozwiązanie zgodne z istniejącymi wzorcami; preferencja stylistyczna nie jest błędem.
+- Przed nietrywialnym refaktorem, nową abstrakcją, zależnością lub dodatkowym zabezpieczeniem oceń konkretną korzyść, prostszą alternatywę (również brak zmiany) i koszt utrzymania oraz regresji. Nie cofaj uzasadnionych decyzji poprzedniego agenta bez nowych dowodów.
+- W audycie oddziel błędy i istotne ryzyka od opcjonalnych pomysłów. Nie wymyślaj problemów ani nie wdrażaj automatycznie wszystkich sugestii. Preferuj skupione zmiany i testy proporcjonalne do ryzyka.
+- Zakończ iterację po spełnieniu kryteriów akceptacji i obowiązujących bramek jakości, gdy brak istotnej dalszej korzyści. W istniejącym PR/handoff krótko uzasadnij zakończenie lub odłóż zasadne dalsze prace. Audyt bez zmian jest poprawnym wynikiem.
+- Nie oznacza to pomijania wymaganych testów, bezpieczeństwa, poprawności, dostępności, integralności danych, uzgodnionych prac architektonicznych ani zgód. Autonomia obejmuje decyzję, czego nie zmieniać.
+- Nie ograniczaj w ten sposób wymaganych kontroli księgowych, RLS, izolacji tenantów, walidacji KSeF/JPK ani zgodności z aktualnymi przepisami.
